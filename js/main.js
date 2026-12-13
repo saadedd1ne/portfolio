@@ -9,29 +9,6 @@ if (burger) {
   });
 }
 
-// Machine a ecrire (page Accueil)
-(function () {
-  var el = document.getElementById('typed');
-  if (!el) return;
-  var mots = ['Developpeur SLAM en formation', 'PHP, MySQL, JavaScript', 'La securite des la premiere ligne', 'Futur developpeur d\'applications'];
-  var i = 0, j = 0, efface = false;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = mots[0]; return; }
-  function tick() {
-    var mot = mots[i];
-    el.textContent = mot.slice(0, j);
-    if (!efface) { j++; if (j > mot.length) { efface = true; return setTimeout(tick, 1600); } }
-    else { j--; if (j === 0) { efface = false; i = (i + 1) % mots.length; } }
-    setTimeout(tick, efface ? 30 : 65);
-  }
-  tick();
-})();
-
-// Compteurs (page Accueil)
-document.querySelectorAll('[data-count]').forEach(function (n) {
-  var cible = +n.getAttribute('data-count'), v = 0;
-  var t = setInterval(function () { v++; n.textContent = v; if (v >= cible) clearInterval(t); }, 260);
-});
-
 // Barres de competences (page Competences)
 document.querySelectorAll('.skill').forEach(function (s) {
   s.querySelectorAll('.barre i').forEach(function (b) { b.style.width = b.getAttribute('data-w') + '%'; });
@@ -86,7 +63,7 @@ function toast(msg) {
 var copyBtn = document.getElementById('copyBtn');
 if (copyBtn) {
   copyBtn.addEventListener('click', function () {
-    var txt = 'Saad-Eddine Elarchi \u2014 Etudiant BTS SIO 1re annee, option SLAM \u2014 Brive-la-Gaillarde \u2014 saadelarchi12@gmail.com \u2014 06 99 43 74 34 \u2014 Projet : TechSolutions (PHP / MySQL)';
+    var txt = 'Saad-Eddine Elarchi \u2014 Etudiant BTS SIO 1re annee, option SISR \u2014 Brive-la-Gaillarde \u2014 saadelarchi12@gmail.com \u2014 06 99 43 74 34 \u2014 Projet : TechSolutions (PHP / MySQL)';
     if (navigator.clipboard) { navigator.clipboard.writeText(txt).then(function () { toast('Fiche contact copiee'); }, function () { toast('Copie impossible sur cet appareil'); }); }
     else { toast('Copie impossible sur cet appareil'); }
   });

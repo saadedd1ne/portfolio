@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Accueil — Saad-Eddine Elarchi · BTS SIO SLAM</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html"><span>SE</span><span>Saad-Eddine Elarchi<small>BTS SIO · SLAM</small></span></a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav id="menu" aria-label="Navigation principale">
+      <a href="index.html" class="actif">Accueil</a>
+      <a href="apropos.html">À propos</a>
+      <a href="competences.html">Compétences</a>
+      <a href="projets.html">Projets</a>
+      <a href="parcours.html">Parcours</a>
+      <a href="veille.html">Veille</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="page">
+
+  <div class="hero">
+    <span class="badge"><i></i>Étudiant en BTS SIO — 1<sup>re</sup> année · Brive-la-Gaillarde</span>
+    <h1>Saad-Eddine<br><em>Elarchi</em></h1>
+    <div class="type"><span id="typed"></span>_</div>
+    <p class="lead">Je conçois des applications web de bout en bout : interface, logique PHP, base MySQL et sécurité. Mon projet phare, <strong>TechSolutions</strong>, est un site complet avec comptes utilisateurs, rôles et espace d'administration.</p>
+    <div class="boutons">
+      <a class="btn vert" href="projets.html">Voir TechSolutions →</a>
+      <a class="btn" href="veille.html">Ma veille</a>
+      <a class="btn" href="contact.html">Me contacter</a>
+      <a class="btn" href="CV_Saad-Eddine_Elarchi.pdf" target="_blank">Voir mon CV</a>
+      <a class="btn vert" href="CV_Saad-Eddine_Elarchi.pdf" download>Télécharger mon CV</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b><span data-count="3">0</span></b><span>rôles gérés dans TechSolutions : admin, salarié, client</span></div>
+      <div class="stat"><b><span data-count="3">0</span></b><span>tables MySQL reliées par PDO</span></div>
+      <div class="stat"><b><span data-count="4">0</span></b><span>piliers de sécurité appliqués au code</span></div>
+    </div>
+    <div class="code" aria-hidden="true">
+      <pre>// Connexion sécurisée — PDO + requêtes préparées
+$stmt = $pdo-&gt;prepare("SELECT * FROM utilisateurs WHERE identifiant = ?");
+$stmt-&gt;execute([$identifiant]);
+$user = $stmt-&gt;fetch();
+if ($user &amp;&amp; password_verify($mdp, $user['mot_de_passe'])) {
+  session_regenerate_id(true);
+  $_SESSION['role'] = $user['role'];
+}</pre>
+    </div>
+    <div class="tags"><span class="tag">PHP</span><span class="tag">MySQL · PDO</span><span class="tag">HTML / CSS</span><span class="tag">JavaScript</span><span class="tag">XAMPP</span><span class="tag">Git</span></div>
+  </div>
+
+  <section class="cv">
+    <h2>Mon CV</h2>
+    <p class="lead">Vous pouvez consulter mon CV ci-dessous ou le télécharger en PDF.</p>
+    <div class="boutons">
+      <a class="btn vert" href="CV_Saad-Eddine_Elarchi.pdf" download>Télécharger mon CV (PDF)</a>
+      <a class="btn" href="CV_Saad-Eddine_Elarchi.pdf" target="_blank">Ouvrir le CV</a>
+    </div>
+    <img src="images/CV_Saad-Eddine_Elarchi_page-0001.jpg" alt="CV de Saad-Eddine Elarchi" style="width:100%;max-width:800px;height:auto;border:1px solid #ddd;border-radius:8px;margin-top:16px;">
+  </section>
+
+</div>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Saad-Eddine Elarchi — Portfolio BTS SIO · SLAM</span><span>HTML · CSS simple · JavaScript · PHP · MySQL</span></div></footer>
+<button class="haut" id="topBtn" aria-label="Retour en haut">↑</button>
+<div class="toast" id="toast" role="status"></div>
+<script src="js/main.js"></script>
+</body>
+</html>

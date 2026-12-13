@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Projets — Saad-Eddine Elarchi · BTS SIO SLAM</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html"><span>SE</span><span>Saad-Eddine Elarchi<small>BTS SIO · SLAM</small></span></a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav id="menu" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="apropos.html">À propos</a>
+      <a href="competences.html">Compétences</a>
+      <a href="projets.html" class="actif">Projets</a>
+      <a href="parcours.html">Parcours</a>
+      <a href="veille.html">Veille</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="page">
+
+  <div class="page-head"><span class="num">03 — Projets</span><h2>TechSolutions, mon projet SLAM complet</h2><p>Un vrai site dynamique, pas une maquette : base de données, authentification, rôles et administration.</p></div>
+  <article class="projet">
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><h3>TechSolutions — site d'une entreprise informatique</h3><span class="etiquette">Projet BTS · SLAM</span></div>
+    <p style="color:var(--gris)">Site vitrine en <strong>PHP, HTML, CSS et MySQL</strong> pour une entreprise informatique de Brive-la-Gaillarde. Les visiteurs voient les services et les actualités et envoient des demandes de contact. Les utilisateurs connectés ont un rôle — <strong>admin, salarié ou client</strong> — et l'admin gère les utilisateurs, les actualités et les demandes. Le tout tourne en local sous XAMPP, base <span class="mono">techsolution</span>, sans framework.</p>
+    <div class="grille3">
+      <div class="carte"><h4>👥 3 parcours</h4><p><strong>Visiteur :</strong> accueil, services, actualités, contact en base. <strong>Connecté :</strong> <span class="mono">password_verify()</span>, session régénérée. <strong>Admin :</strong> gestion complète.</p></div>
+      <div class="carte"><h4>🗄️ 3 tables MySQL</h4><p><span class="mono">utilisateurs</span>, <span class="mono">actualites</span> (drapeau <span class="mono">publie</span>), <span class="mono">messages_contact</span>.</p></div>
+      <div class="carte"><h4>🛡️ Sécurité en 4 points</h4><p>Requêtes préparées PDO, fonction <span class="mono">h()</span> anti-XSS, token CSRF, mots de passe hachés. Suppressions en POST.</p></div>
+    </div>
+    <div class="arch">Navigateur → Apache → page PHP → inc/bdd.php (PDO) → SQL → MySQL → HTML → Navigateur</div>
+    <div class="calc">
+      <h4>🧮 Démo — le calcul des prix de services.php</h4>
+      <p class="note">Les prix TTC sont calculés en PHP : <span class="mono">TTC = HT × (1 + TVA / 100)</span>, TVA à 20 %.</p>
+      <div class="choix" role="group" aria-label="Choisir une formule">
+        <button class="chip" data-ht="60" aria-pressed="true">Essentiel — 60 € HT</button>
+        <button class="chip" data-ht="150" aria-pressed="false">Sérénité — 150 € HT</button>
+        <button class="chip" data-ht="290" aria-pressed="false">Premium — 290 € HT</button>
+      </div>
+      <div class="resultat" id="calcOut"></div>
+    </div>
+  </article>
+  <div class="grille">
+    <article class="carte"><h3>Ce portfolio</h3><p>Organisé en pages séparées — Accueil, À propos, Compétences, Projets, Parcours, Veille, Contact — avec un CSS volontairement simple et léger : couleurs de base (#fff, #111, #f5f5f5) et règles faciles à relire et à retenir.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS simple</span><span class="tag">JavaScript</span></div></article>
+    <article class="carte"><h3>Ce que je sais aussi expliquer</h3><p>La différence entre <span class="mono">$_GET</span>, <span class="mono">$_POST</span> et <span class="mono">$_SESSION</span>, pourquoi <span class="mono">require</span> pour la base, pourquoi régénérer l'id de session — et les limites de mon projet : pas encore de limite anti brute-force.</p><div class="tags"><span class="tag">Oral BTS</span><span class="tag">Analyse critique</span></div></article>
+  </div>
+
+</div>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Saad-Eddine Elarchi — Portfolio BTS SIO · SLAM</span><span>HTML · CSS simple · JavaScript · PHP · MySQL</span></div></footer>
+<button class="haut" id="topBtn" aria-label="Retour en haut">↑</button>
+<div class="toast" id="toast" role="status"></div>
+<script src="js/main.js"></script>
+</body>
+</html>

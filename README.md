@@ -1,5 +1,5 @@
 # Portfolio — Saad Elarchi
 
-Portfolio BTS SIO SLAM — Brive-la-Gaillarde.
+Portfolio BTS SIO SISR — Brive-la-Gaillarde.
 
-Site statique : HTML, CSS, JavaScript.
+Site statique : HTML et CSS.

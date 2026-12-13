@@ -1,0 +1,125 @@
+/* ===== CSS SIMPLE ET ÉPURÉ =====
+   Idée : peu de règles, des couleurs faciles à retenir
+   #fff = blanc, #111 = noir doux, #f5f5f5 = gris très clair,
+   #ddd = bordure, #666 = texte secondaire, #0f766e = vert accent
+*/
+:root{
+  --fond:#fff;
+  --fond2:#f5f5f5;
+  --texte:#111;
+  --gris:#666;
+  --bord:#ddd;
+  --accent:#0f766e;
+  --accent-fond:#e6f4f1;
+  --code-fond:#111;
+  --code-texte:#fff;
+}
+@media (prefers-color-scheme: dark){
+  :root{--fond:#111;--fond2:#1a1a1a;--texte:#fff;--gris:#aaa;--bord:#333;--accent:#2dd4a7;--accent-fond:#14332c;--code-fond:#000;--code-texte:#eee}
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--fond);color:var(--texte);line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit}
+h1,h2,h3{line-height:1.2;margin:0 0 10px}
+p{margin:0 0 12px}
+.mono{font-family:monospace;font-size:.9em;background:var(--fond2);padding:2px 5px;border-radius:4px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+
+/* Navigation */
+header{border-bottom:1px solid var(--bord);background:var(--fond);position:sticky;top:0;z-index:10}
+.nav{display:flex;align-items:center;gap:12px;padding:12px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:bold}
+.logo span:first-child{background:var(--accent);color:#fff;width:38px;height:38px;border-radius:8px;display:grid;place-items:center}
+.logo small{display:block;font-weight:normal;color:var(--gris);font-size:.75rem}
+nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--gris);padding:8px 12px;border-radius:20px;font-size:.95rem}
+nav a:hover{background:var(--fond2);color:var(--texte)}
+nav a.actif{background:var(--accent);color:#fff}
+.burger{display:none;margin-left:auto;background:var(--fond);border:1px solid var(--bord);border-radius:8px;width:40px;height:40px;cursor:pointer;color:var(--texte);font-size:1.1rem}
+@media(max-width:760px){nav{display:none;width:100%;flex-direction:column}nav.ouvert{display:flex}.burger{display:block}.logo small{display:none}}
+
+/* Pages : chaque rubrique est un vrai fichier .html */
+.page{display:block;padding:36px 0 56px}
+.page-head{margin-bottom:24px}
+.page-head .num{color:var(--accent);font-family:monospace;font-size:.9rem;font-weight:bold}
+.page-head h2{font-size:2rem;margin-top:6px}
+.page-head p{color:var(--gris);max-width:65ch}
+
+/* Accueil */
+.hero{padding:20px 0 10px}
+.badge{display:inline-block;border:1px solid var(--bord);border-radius:20px;padding:6px 12px;font-size:.85rem;color:var(--gris);margin-bottom:16px}
+.badge i{display:inline-block;width:8px;height:8px;background:var(--accent);border-radius:50%;margin-right:6px}
+.hero h1{font-size:2.8rem}
+.hero h1 em{color:var(--accent);font-style:normal}
+.type{font-family:monospace;color:var(--accent);min-height:1.5em;font-size:1.1rem}
+.lead{color:var(--gris);font-size:1.1rem;max-width:60ch}
+.boutons{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.btn{display:inline-block;text-decoration:none;border:1px solid var(--bord);background:var(--fond);color:var(--texte);padding:11px 18px;border-radius:10px;font-weight:bold;cursor:pointer;font-family:inherit;font-size:1rem}
+.btn.vert{background:var(--accent);color:#fff;border-color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
+.stat{border:1px solid var(--bord);border-radius:12px;padding:16px}
+.stat b{font-size:1.6rem;display:block}
+.stat span{color:var(--gris);font-size:.85rem}
+@media(max-width:640px){.stats{grid-template-columns:1fr}.hero h1{font-size:2.2rem}.boutons .btn{flex:1;text-align:center}}
+.code{background:var(--code-fond);color:var(--code-texte);border-radius:12px;padding:16px;overflow-x:auto;margin-top:20px}
+.code pre{margin:0;font-family:monospace;font-size:.82rem;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tag{border:1px solid var(--bord);border-radius:20px;padding:6px 12px;font-size:.85rem;color:var(--gris)}
+
+/* Cartes et grilles simples */
+.grille{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grille3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:800px){.grille,.grille3{grid-template-columns:1fr}}
+.carte{border:1px solid var(--bord);border-radius:12px;padding:20px;background:var(--fond)}
+.carte p{color:var(--gris)}
+.liste{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.liste li{color:var(--gris)}
+.liste b{color:var(--texte)}
+
+/* Compétences */
+.barre{background:var(--fond2);border:1px solid var(--bord);height:10px;border-radius:10px;overflow:hidden;margin:10px 0}
+.barre i{display:block;height:100%;width:0;background:var(--accent);transition:width 1s}
+.skill h3{display:flex;justify-content:space-between}
+.skill output{color:var(--accent);font-family:monospace}
+
+/* Projets */
+.projet{border:1px solid var(--bord);border-radius:12px;padding:20px;margin-bottom:16px}
+.etiquette{background:var(--accent-fond);color:var(--accent);border-radius:20px;padding:6px 12px;font-size:.8rem;font-weight:bold;white-space:nowrap}
+.arch{background:var(--code-fond);color:var(--code-texte);border-radius:10px;padding:14px;font-family:monospace;font-size:.85rem;margin:16px 0;word-break:break-word}
+.calc{border:1px dashed var(--accent);border-radius:12px;padding:18px;background:var(--accent-fond)}
+.choix{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{border:1px solid var(--bord);background:var(--fond);color:var(--texte);border-radius:20px;padding:9px 14px;cursor:pointer;font-weight:bold;font-family:inherit}
+.chip[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.resultat{background:var(--fond);border:1px solid var(--bord);border-radius:10px;padding:14px;font-family:monospace;font-size:.9rem}
+.resultat strong{color:var(--accent)}
+
+/* Parcours */
+.parcours{border-left:2px solid var(--bord);margin-left:6px;padding-left:24px;display:grid;gap:24px}
+.etape{position:relative}
+.etape::before{content:"";position:absolute;left:-32px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--fond);border:3px solid var(--accent)}
+.etape .date{font-family:monospace;color:var(--accent);font-size:.85rem;font-weight:bold}
+.etape p{color:var(--gris);max-width:65ch}
+
+/* Veille */
+.etape-veille .n{color:var(--accent);font-family:monospace;font-size:1.3rem;font-weight:bold}
+.filtres{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.v-carte{display:flex;flex-direction:column;gap:8px}
+.v-carte .cat{font-family:monospace;font-size:.75rem;text-transform:uppercase;color:var(--accent);font-weight:bold}
+.v-carte p{flex:1}
+.v-carte .impact{color:var(--accent);font-weight:bold;font-size:.9rem}
+.cache{display:none}
+
+/* Contact */
+.contact-ligne{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--bord)}
+.contact-ligne:last-child{border:0}
+.contact-ligne span{color:var(--gris);font-size:.9rem;display:block}
+form{display:grid;gap:12px}
+label{font-weight:bold;font-size:.92rem;display:grid;gap:6px}
+input,textarea{font:inherit;padding:11px;border:1px solid var(--bord);border-radius:10px;background:var(--fond2);color:var(--texte);width:100%}
+textarea{min-height:110px}
+.note{color:var(--gris);font-size:.88rem}
+footer{border-top:1px solid var(--bord);padding:20px 0 32px;color:var(--gris);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:var(--texte);color:var(--fond);padding:12px 18px;border-radius:20px;transition:transform .3s;z-index:20;text-align:center;max-width:92vw}
+.toast.visible{transform:translate(-50%,0)}
+.haut{position:fixed;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:44px;height:44px;border-radius:50%;border:1px solid var(--bord);background:var(--fond);color:var(--texte);cursor:pointer;z-index:15}

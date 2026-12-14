@@ -43,13 +43,16 @@
     </article>
     <article class="carte reveal">
       <h3 style="margin-bottom:14px">Envoyer un message</h3>
-      <form id="contactForm">
-        <label>Votre nom<input name="nom" required maxlength="100" autocomplete="name" placeholder="Ex. : Marie Dupont"></label>
+      <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="1553b5d4-dee3-429e-ab0c-681780ef8825">
+        <input type="hidden" name="from_name" value="Portfolio Saad-Eddine Elarchi">
+        <input type="checkbox" name="botcheck" class="hidden" style="display:none">
+        <label>Votre nom<input name="name" required maxlength="100" autocomplete="name" placeholder="Ex. : Marie Dupont"></label>
         <label>Votre e-mail<input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="vous@exemple.fr"></label>
-        <label>Sujet<input name="sujet" required maxlength="120" placeholder="Ex. : Proposition de stage"></label>
+        <label>Sujet<input name="subject" required maxlength="120" placeholder="Ex. : Proposition de stage"></label>
         <label>Message<textarea name="message" required maxlength="5000" placeholder="Votre message…"></textarea></label>
-        <button class="btn vert" type="submit">Ouvrir dans ma messagerie →</button>
-        <p class="note">Le bouton ouvre votre application e-mail avec le message déjà rempli (lien <span class="mono">mailto:</span>) : rien n'est envoyé ni stocké par cette page.</p>
+        <button class="btn vert" type="submit">Envoyer le message →</button>
+        <p class="note">Le message est envoyé directement sur ma boîte e-mail via Web3Forms.</p>
       </form>
     </article>
   </div>

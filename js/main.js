@@ -119,13 +119,14 @@ if (topBtn) topBtn.addEventListener('click', function () { window.scrollTo({ top
     var p = 0, lettre = phrases[0].length, efface = true;
     function taper() {
       var phrase = phrases[p];
-      typed.textContent = phrase.slice(0, lettre);
       if (efface) {
         lettre--;
+        typed.textContent = phrase.slice(0, lettre);
         if (lettre === 0) { efface = false; p = (p + 1) % phrases.length; setTimeout(taper, 350); return; }
         setTimeout(taper, 35);
       } else {
         lettre++;
+        typed.textContent = phrase.slice(0, lettre);
         if (lettre === phrase.length) { efface = true; setTimeout(taper, 1800); return; }
         setTimeout(taper, 65);
       }

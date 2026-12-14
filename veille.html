@@ -29,25 +29,25 @@
 <main class="wrap">
 <div class="page">
 
-  <div class="page-head"><span class="num">05 — Veille technologique</span><h2>Ma veille : comprendre avant d'utiliser</h2><p>Je surveille un sujet, je croise les sources, et je retiens uniquement ce qui change ma façon de coder. Voici ma méthode et mes axes de suivi.</p></div>
+  <div class="page-head reveal"><span class="num">05 — Veille technologique</span><h2>Ma veille : comprendre avant d'utiliser</h2><p>Je surveille un sujet, je croise les sources, et je retiens uniquement ce qui change ma façon de coder. Voici ma méthode et mes axes de suivi.</p></div>
   <div class="grille3" style="margin-bottom:16px">
-    <div class="carte etape-veille"><span class="n">1</span><h3>Collecter</h3><p>Documentation officielle, blogs de référence, notes de version. Une information ne vaut rien sans sa source et sa date.</p></div>
-    <div class="carte etape-veille"><span class="n">2</span><h3>Trier &amp; vérifier</h3><p>Je croise au moins deux sources, je teste en local (XAMPP) quand c'est possible, et j'écarte ce qui ne concerne pas la pratique SISR.</p></div>
-    <div class="carte etape-veille"><span class="n">3</span><h3>Appliquer</h3><p>Chaque sujet retenu se termine par une synthèse : ce qui change, l'impact sur mes projets, et ce que j'applique — comme la sécurité dans TechSolutions.</p></div>
+    <div class="carte etape-veille reveal"><span class="n">1</span><h3>Collecter</h3><p>Documentation officielle, blogs de référence, notes de version. Une information ne vaut rien sans sa source et sa date.</p></div>
+    <div class="carte etape-veille reveal"><span class="n">2</span><h3>Trier &amp; vérifier</h3><p>Je croise au moins deux sources, je teste en local (XAMPP) quand c'est possible, et j'écarte ce qui ne concerne pas la pratique SISR.</p></div>
+    <div class="carte etape-veille reveal"><span class="n">3</span><h3>Appliquer</h3><p>Chaque sujet retenu se termine par une synthèse : ce qui change, l'impact sur mes projets, et ce que j'applique — comme la sécurité dans TechSolutions.</p></div>
   </div>
-  <div class="filtres" role="group" aria-label="Filtrer les sujets de veille">
+  <div class="filtres reveal" role="group" aria-label="Filtrer les sujets de veille">
     <button class="chip" data-filter="all" aria-pressed="true">Tous les axes</button>
     <button class="chip" data-filter="secu" aria-pressed="false">Sécurité</button>
     <button class="chip" data-filter="php" aria-pressed="false">PHP &amp; web</button>
     <button class="chip" data-filter="outils" aria-pressed="false">Outils &amp; méthodes</button>
   </div>
   <div class="grille3" id="veilleGrid">
-    <article class="carte v-carte" data-cat="secu"><span class="cat">Sécurité</span><h3>Injection SQL &amp; requêtes préparées</h3><p>Pourquoi ne jamais coller une donnée utilisateur dans une requête SQL, et comment PDO neutralise l'attaque. Appliqué dans tout TechSolutions.</p><span class="impact">Impact : aucune requête par concaténation</span></article>
-    <article class="carte v-carte" data-cat="secu"><span class="cat">Sécurité</span><h3>XSS &amp; échappement des sorties</h3><p>Un contenu affiché sans échappement peut exécuter du JavaScript chez le visiteur. Ma réponse : la fonction <span class="mono">h()</span> sur tout ce qui vient de la base ou de l'utilisateur.</p><span class="impact">Impact : affichage systématiquement protégé</span></article>
-    <article class="carte v-carte" data-cat="secu"><span class="cat">Sécurité</span><h3>CSRF &amp; sessions</h3><p>Token aléatoire en champ caché, vérifié par <span class="mono">hash_equals()</span>, suppressions uniquement en POST et id de session régénéré après connexion.</p><span class="impact">Impact : actions sensibles volontaires et tracées</span></article>
-    <article class="carte v-carte" data-cat="php"><span class="cat">PHP &amp; web</span><h3>L'écosystème PHP moderne</h3><p>Évolution du langage, bonnes pratiques PDO, hachage natif (<span class="mono">password_hash</span>) et sessions : je suis ce qui rend le PHP procédural plus sûr, avant les frameworks.</p><span class="impact">Impact : code pensé « production-ready »</span></article>
-    <article class="carte v-carte" data-cat="php"><span class="cat">PHP &amp; web</span><h3>Accessibilité &amp; responsive</h3><p>Viewport, HTML sémantique, labels, contrastes : ce qui rend un site utilisable par tous et sur mobile — appliqué à TechSolutions et à ce portfolio.</p><span class="impact">Impact : interfaces testées mobile et desktop</span></article>
-    <article class="carte v-carte" data-cat="outils"><span class="cat">Outils &amp; méthodes</span><h3>Git, GitHub &amp; environnements locaux</h3><p>Versionner son code, travailler en local avec XAMPP, importer et migrer une base proprement : la boîte à outils quotidienne en informatique.</p><span class="impact">Impact : projet installable et reproductible</span></article>
+    <article class="carte v-carte reveal" data-cat="secu"><span class="cat">Sécurité</span><h3>Injection SQL &amp; requêtes préparées</h3><p>Pourquoi ne jamais coller une donnée utilisateur dans une requête SQL, et comment PDO neutralise l'attaque. Appliqué dans tout TechSolutions.</p><span class="impact">Impact : aucune requête par concaténation</span></article>
+    <article class="carte v-carte reveal" data-cat="secu"><span class="cat">Sécurité</span><h3>XSS &amp; échappement des sorties</h3><p>Un contenu affiché sans échappement peut exécuter du JavaScript chez le visiteur. Ma réponse : la fonction <span class="mono">h()</span> sur tout ce qui vient de la base ou de l'utilisateur.</p><span class="impact">Impact : affichage systématiquement protégé</span></article>
+    <article class="carte v-carte reveal" data-cat="secu"><span class="cat">Sécurité</span><h3>CSRF &amp; sessions</h3><p>Token aléatoire en champ caché, vérifié par <span class="mono">hash_equals()</span>, suppressions uniquement en POST et id de session régénéré après connexion.</p><span class="impact">Impact : actions sensibles volontaires et tracées</span></article>
+    <article class="carte v-carte reveal" data-cat="php"><span class="cat">PHP &amp; web</span><h3>L'écosystème PHP moderne</h3><p>Évolution du langage, bonnes pratiques PDO, hachage natif (<span class="mono">password_hash</span>) et sessions : je suis ce qui rend le PHP procédural plus sûr, avant les frameworks.</p><span class="impact">Impact : code pensé « production-ready »</span></article>
+    <article class="carte v-carte reveal" data-cat="php"><span class="cat">PHP &amp; web</span><h3>Accessibilité &amp; responsive</h3><p>Viewport, HTML sémantique, labels, contrastes : ce qui rend un site utilisable par tous et sur mobile — appliqué à TechSolutions et à ce portfolio.</p><span class="impact">Impact : interfaces testées mobile et desktop</span></article>
+    <article class="carte v-carte reveal" data-cat="outils"><span class="cat">Outils &amp; méthodes</span><h3>Git, GitHub &amp; environnements locaux</h3><p>Versionner son code, travailler en local avec XAMPP, importer et migrer une base proprement : la boîte à outils quotidienne en informatique.</p><span class="impact">Impact : projet installable et reproductible</span></article>
   </div>
 
 </div>

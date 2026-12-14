@@ -180,4 +180,4 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .carte:hover,.stat:hover,.projet:hover,.btn:hover{transform:none}
 }
 
-.memoji{width:50px;height:50px;border-radius:50%;object-fit:cover;object-position:center 18%;display:block;border:2px solid var(--bord);flex:none}
+.memoji{width:50px;height:50px;border-radius:50%;object-fit:cover;object-position:center 6%;display:block;border:2px solid var(--bord);flex:none}

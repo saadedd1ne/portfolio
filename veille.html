@@ -29,26 +29,70 @@
 <main class="wrap">
 <div class="page">
 
-  <div class="page-head reveal"><span class="num">05 — Veille technologique</span><h2>Ma veille : comprendre avant d'utiliser</h2><p>Je surveille un sujet, je croise les sources, et je retiens uniquement ce qui change ma façon de coder. Voici ma méthode et mes axes de suivi.</p></div>
-  <div class="grille3" style="margin-bottom:16px">
-    <div class="carte etape-veille reveal"><span class="n">1</span><h3>Collecter</h3><p>Documentation officielle, blogs de référence, notes de version. Une information ne vaut rien sans sa source et sa date.</p></div>
-    <div class="carte etape-veille reveal"><span class="n">2</span><h3>Trier &amp; vérifier</h3><p>Je croise au moins deux sources, je teste en local (XAMPP) quand c'est possible, et j'écarte ce qui ne concerne pas la pratique SISR.</p></div>
-    <div class="carte etape-veille reveal"><span class="n">3</span><h3>Appliquer</h3><p>Chaque sujet retenu se termine par une synthèse : ce qui change, l'impact sur mes projets, et ce que j'applique — comme la sécurité dans TechSolutions.</p></div>
-  </div>
-  <div class="filtres reveal" role="group" aria-label="Filtrer les sujets de veille">
-    <button class="chip" data-filter="all" aria-pressed="true">Tous les axes</button>
-    <button class="chip" data-filter="secu" aria-pressed="false">Sécurité</button>
-    <button class="chip" data-filter="php" aria-pressed="false">PHP &amp; web</button>
-    <button class="chip" data-filter="outils" aria-pressed="false">Outils &amp; méthodes</button>
-  </div>
-  <div class="grille3" id="veilleGrid">
-    <article class="carte v-carte reveal" data-cat="secu"><span class="cat">Sécurité</span><h3>Injection SQL &amp; requêtes préparées</h3><p>Pourquoi ne jamais coller une donnée utilisateur dans une requête SQL, et comment PDO neutralise l'attaque. Appliqué dans tout TechSolutions.</p><span class="impact">Impact : aucune requête par concaténation</span></article>
-    <article class="carte v-carte reveal" data-cat="secu"><span class="cat">Sécurité</span><h3>XSS &amp; échappement des sorties</h3><p>Un contenu affiché sans échappement peut exécuter du JavaScript chez le visiteur. Ma réponse : la fonction <span class="mono">h()</span> sur tout ce qui vient de la base ou de l'utilisateur.</p><span class="impact">Impact : affichage systématiquement protégé</span></article>
-    <article class="carte v-carte reveal" data-cat="secu"><span class="cat">Sécurité</span><h3>CSRF &amp; sessions</h3><p>Token aléatoire en champ caché, vérifié par <span class="mono">hash_equals()</span>, suppressions uniquement en POST et id de session régénéré après connexion.</p><span class="impact">Impact : actions sensibles volontaires et tracées</span></article>
-    <article class="carte v-carte reveal" data-cat="php"><span class="cat">PHP &amp; web</span><h3>L'écosystème PHP moderne</h3><p>Évolution du langage, bonnes pratiques PDO, hachage natif (<span class="mono">password_hash</span>) et sessions : je suis ce qui rend le PHP procédural plus sûr, avant les frameworks.</p><span class="impact">Impact : code pensé « production-ready »</span></article>
-    <article class="carte v-carte reveal" data-cat="php"><span class="cat">PHP &amp; web</span><h3>Accessibilité &amp; responsive</h3><p>Viewport, HTML sémantique, labels, contrastes : ce qui rend un site utilisable par tous et sur mobile — appliqué à TechSolutions et à ce portfolio.</p><span class="impact">Impact : interfaces testées mobile et desktop</span></article>
-    <article class="carte v-carte reveal" data-cat="outils"><span class="cat">Outils &amp; méthodes</span><h3>Git, GitHub &amp; environnements locaux</h3><p>Versionner son code, travailler en local avec XAMPP, importer et migrer une base proprement : la boîte à outils quotidienne en informatique.</p><span class="impact">Impact : projet installable et reproductible</span></article>
-  </div>
+  <div class="page-head reveal"><span class="num">05 — Veille technologique</span><h2>Prévenir et informer sur les dangers du numérique</h2><p>Mon sujet de veille : la cybersécurité, et plus particulièrement le phishing. Comprendre les menaces pour mieux s'en protéger, et aider les autres à faire pareil.</p></div>
+
+  <article class="projet reveal">
+    <h3>Pourquoi faire une veille informatique ?</h3>
+    <p style="color:var(--gris)">L'informatique évolue très rapidement. De nouvelles technologies apparaissent régulièrement, et les menaces informatiques changent également. C'est pour cette raison qu'il est important de se tenir informé. Pour moi, faire une veille informatique permet d'apprendre de nouvelles choses, de découvrir les évolutions du numérique et surtout de mieux comprendre les risques auxquels on peut être confronté.</p>
+  </article>
+
+  <article class="projet reveal">
+    <h3>Mon sujet : la cybersécurité et le phishing</h3>
+    <p style="color:var(--gris)">J'ai choisi de m'intéresser à la cybersécurité, et plus particulièrement au <strong>phishing</strong>, aussi appelé <strong>hameçonnage</strong>. C'est une technique utilisée par les cybercriminels pour tromper les personnes en se faisant passer pour un organisme connu, comme une banque, une entreprise ou un service de livraison. Le but est généralement de récupérer des informations personnelles, des mots de passe ou des coordonnées bancaires.</p>
+    <div class="grille3">
+      <div class="carte reveal"><h4>📩 Par mail et SMS</h4><p>Faux messages de livraison, de banque ou d'administration qui poussent à cliquer vite, avec un sentiment d'urgence.</p></div>
+      <div class="carte reveal"><h4>🎭 Usurpation d'identité</h4><p>Le message imite un organisme de confiance : logo, ton officiel, adresse d'expéditeur presque identique à la vraie.</p></div>
+      <div class="carte reveal"><h4>🔑 Vol de données</h4><p>Le lien mène vers un faux site qui récupère identifiants, mots de passe ou coordonnées bancaires.</p></div>
+    </div>
+  </article>
+
+  <article class="projet reveal">
+    <h3>Ce que je surveille</h3>
+    <div class="tags">
+      <span class="tag">Nouvelles arnaques par mail et SMS</span>
+      <span class="tag">Techniques des cybercriminels</span>
+      <span class="tag">Protection des comptes et des données</span>
+      <span class="tag">Cyberattaques contre particuliers et entreprises</span>
+      <span class="tag">Solutions pour sécuriser les systèmes</span>
+    </div>
+  </article>
+
+  <article class="projet reveal">
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><h3>Une actualité qui m'a intéressé</h3><span class="etiquette">Source officielle</span></div>
+    <p style="color:var(--gris)">Le <strong>26 mars 2026</strong>, <strong>Cybermalveillance.gouv.fr</strong> a publié son bilan de l'année 2025. L'hameçonnage y arrive au <strong>premier rang des menaces</strong>, tous publics confondus, avec <strong>environ un tiers des demandes d'assistance</strong> et une hausse de <strong>70 %</strong> en un an. Plus de 500 000 victimes ont été assistées en 2025.</p>
+    <p style="color:var(--gris)">Cette information m'a intéressé car elle montre que même avec les outils de sécurité actuels, les utilisateurs restent une cible importante des cybercriminels. Les attaques exploitent souvent des données personnelles fuitées pour rendre les messages plus crédibles et personnalisés.</p>
+    <p style="margin-top:14px"><a class="btn vert" href="https://www.cybermalveillance.gouv.fr/medias/2026/03/CP-RA2026.pdf" target="_blank" rel="noopener">Lire la source : bilan 2025 de Cybermalveillance.gouv.fr</a></p>
+  </article>
+
+  <article class="projet reveal">
+    <h3>Les bons réflexes à retenir</h3>
+    <div class="grille3">
+      <div class="carte reveal"><h4>🛑 Ne pas cliquer dans la précipitation</h4><p>Un message urgent qui demande d'agir tout de suite doit alerter. Prendre le temps de vérifier avant de cliquer.</p></div>
+      <div class="carte reveal"><h4>🔍 Vérifier l'expéditeur et le lien</h4><p>Regarder l'adresse réelle de l'expéditeur et la destination du lien, caractère par caractère.</p></div>
+      <div class="carte reveal"><h4>🔐 Protéger ses comptes</h4><p>Mots de passe différents pour chaque compte et double authentification quand c'est possible.</p></div>
+    </div>
+  </article>
+
+  <article class="projet reveal">
+    <h3>Les sources que j'utilise</h3>
+    <p style="color:var(--gris)">Pour trouver des informations fiables, je consulte des sites officiels spécialisés dans la cybersécurité :</p>
+    <div class="grille3">
+      <div class="carte reveal"><h4>Cybermalveillance.gouv.fr</h4><p>Suivre les arnaques et découvrir comment s'en protéger.</p><p style="margin-top:10px"><a class="btn" href="https://www.cybermalveillance.gouv.fr/medias/2026/03/CP-RA2026.pdf" target="_blank" rel="noopener">Bilan 2025</a></p></div>
+      <div class="carte reveal"><h4>CERT-FR</h4><p>Consulter les alertes et les actualités de sécurité.</p><p style="margin-top:10px"><a class="btn" href="https://cert.cyber.gouv.fr/alerte" target="_blank" rel="noopener">Alertes de sécurité</a></p></div>
+      <div class="carte reveal"><h4>CNIL</h4><p>Mieux comprendre la protection des données personnelles.</p><p style="margin-top:10px"><a class="btn" href="https://cnil.fr/fr/fuite-de-donnees-sur-internet-et-vol-de-votre-iban-comment-vous-proteger-si-vous-etes-concerne" target="_blank" rel="noopener">Fuites de données : se protéger</a></p></div>
+    </div>
+  </article>
+
+  <article class="projet reveal">
+    <h3>Le lien avec mes projets</h3>
+    <p style="color:var(--gris)">Ce sujet rejoint également certains de mes travaux réalisés dans le cadre de mon BTS SIO. J'ai notamment travaillé sur un <strong>projet de simulation de phishing</strong> en environnement de laboratoire. Cela m'a permis de mieux comprendre comment fonctionne ce type d'attaque et pourquoi il est important de faire attention aux liens et aux messages que l'on reçoit. J'ai ainsi pu faire le lien entre mes recherches et la pratique.</p>
+  </article>
+
+  <article class="projet reveal">
+    <h3>Ce que j'en retiens</h3>
+    <p style="color:var(--gris)">Cette veille m'a permis de mieux comprendre les risques liés à Internet et l'importance de la cybersécurité. J'ai appris qu'il ne suffit pas d'avoir un antivirus pour être totalement protégé : les habitudes des utilisateurs jouent aussi un rôle très important. Je souhaite continuer à suivre ce sujet, car il évolue constamment et représente un véritable enjeu dans le monde informatique.</p>
+    <p style="color:var(--gris);margin-top:12px"><em>Dernière mise à jour : décembre 2026</em></p>
+  </article>
 
 </div>
 </main>

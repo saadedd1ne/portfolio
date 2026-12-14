@@ -88,6 +88,22 @@ if (topBtn) topBtn.addEventListener('click', function () { window.scrollTo({ top
 (function () {
   var moinsAnimation = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // 0) Animation du nom : on decoupe chaque ligne en lettres.
+  // Chaque lettre recoit un petit retard (--d), donc la vague avance.
+  if (!moinsAnimation) {
+    document.querySelectorAll('.nom .ligne').forEach(function (ligne) {
+      var texte = ligne.textContent;
+      ligne.textContent = '';
+      texte.split('').forEach(function (caractere, i) {
+        var s = document.createElement('span');
+        s.className = 'lettre';
+        s.textContent = caractere === ' ' ? '\u00a0' : caractere;
+        s.style.setProperty('--d', (i * 0.07) + 's');
+        ligne.appendChild(s);
+      });
+    });
+  }
+
   // 1) Machine a ecrire : on ecrit une phrase, on efface, on passe a la suivante
   var typed = document.getElementById('typed');
   if (typed && !moinsAnimation) {

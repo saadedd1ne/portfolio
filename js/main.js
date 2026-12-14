@@ -72,13 +72,16 @@ var contactForm = document.getElementById('contactForm');
 if (contactForm) {
   contactForm.addEventListener('submit', function (e) {
     e.preventDefault();
-    var f = e.target;
-    var sujet = encodeURIComponent('[Portfolio] ' + f.sujet.value);
-    var corps = encodeURIComponent('Nom : ' + f.nom.value + '\nE-mail : ' + f.email.value + '\n\n' + f.message.value);
-    toast('Ouverture de votre messagerie\u2026');
-    var a = document.createElement('a');
-    a.href = 'mailto:saadelarchi12@gmail.com?subject=' + sujet + '&body=' + corps;
-    document.body.appendChild(a); a.click(); a.remove();
+    var btn = contactForm.querySelector('button[type="submit"]');
+    btn.disabled = true; btn.textContent = 'Envoi en cours…';
+    fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(contactForm) })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (data.success) { toast('Message envoyé, merci !'); contactForm.reset(); }
+        else { toast("Échec de l'envoi, réessayez."); }
+      })
+      .catch(function () { toast("Échec de l'envoi, réessayez."); })
+      .finally(function () { btn.disabled = false; btn.textContent = 'Envoyer le message →'; });
   });
 }
 var topBtn = document.getElementById('topBtn');

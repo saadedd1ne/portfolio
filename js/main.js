@@ -83,3 +83,47 @@ if (contactForm) {
 }
 var topBtn = document.getElementById('topBtn');
 if (topBtn) topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+// Animations : machine a ecrire sous le nom + apparition au defilement
+(function () {
+  var moinsAnimation = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1) Machine a ecrire : on ecrit une phrase, on efface, on passe a la suivante
+  var typed = document.getElementById('typed');
+  if (typed && !moinsAnimation) {
+    var phrases = [
+      'Réseaux · Systèmes · Sécurité',
+      'BTS SIO option SISR en formation',
+      'Windows · Linux · Infrastructure',
+      'Protéger et administrer un réseau'
+    ];
+    var p = 0, lettre = phrases[0].length, efface = true;
+    function taper() {
+      var phrase = phrases[p];
+      typed.textContent = phrase.slice(0, lettre);
+      if (efface) {
+        lettre--;
+        if (lettre === 0) { efface = false; p = (p + 1) % phrases.length; setTimeout(taper, 350); return; }
+        setTimeout(taper, 35);
+      } else {
+        lettre++;
+        if (lettre === phrase.length) { efface = true; setTimeout(taper, 1800); return; }
+        setTimeout(taper, 65);
+      }
+    }
+    setTimeout(taper, 1800);
+  }
+
+  // 2) Apparition au defilement : quand un bloc .reveal devient visible,
+  // on lui ajoute .visible et le CSS fait le reste.
+  // Sans JS (ou avec moins d'animations), tout reste visible.
+  var blocs = document.querySelectorAll('.reveal');
+  if (!blocs.length || moinsAnimation || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('js-anim');
+  var observateur = new IntersectionObserver(function (entrees) {
+    entrees.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observateur.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  blocs.forEach(function (b) { observateur.observe(b); });
+})();

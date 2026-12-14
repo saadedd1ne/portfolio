@@ -78,7 +78,10 @@ nav a.actif{background:var(--accent);color:#fff}
 
 /* Compétences */
 .barre{background:var(--fond2);border:1px solid var(--bord);height:10px;border-radius:10px;overflow:hidden;margin:10px 0}
-.barre i{display:block;height:100%;width:0;background:var(--accent);transition:width 1s}
+.barre i{display:block;height:100%;width:0;background:var(--accent);transition:width 1.2s ease;position:relative;overflow:hidden}
+/* La ligne verte bouge : un reflet blanc traverse la barre en boucle */
+.barre i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);transform:translateX(-100%);animation:brille 1.6s linear infinite}
+@keyframes brille{to{transform:translateX(100%)}}
 .skill h3{display:flex;justify-content:space-between}
 .skill output{color:var(--accent);font-family:monospace}
 
@@ -170,7 +173,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 
 /* Si l'utilisateur préfère moins d'animations, on coupe tout */
 @media (prefers-reduced-motion: reduce){
-  .caret,.nom .lettre,.badge i{animation:none}
+  .caret,.nom .lettre,.badge i,.barre i::after{animation:none}
   .hero>*{animation:none}
   .js-anim .reveal{opacity:1;transform:none;transition:none}
   .carte,.stat,.projet,.btn{transition:none}

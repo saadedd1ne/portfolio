@@ -179,3 +179,5 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .carte,.stat,.projet,.btn{transition:none}
   .carte:hover,.stat:hover,.projet:hover,.btn:hover{transform:none}
 }
+
+.memoji{width:42px;height:42px;border-radius:50%;object-fit:cover;display:block}

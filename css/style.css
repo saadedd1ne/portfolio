@@ -123,3 +123,43 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .toast{position:fixed;left:50%;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:var(--texte);color:var(--fond);padding:12px 18px;border-radius:20px;transition:transform .3s;z-index:20;text-align:center;max-width:92vw}
 .toast.visible{transform:translate(-50%,0)}
 .haut{position:fixed;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:44px;height:44px;border-radius:50%;border:1px solid var(--bord);background:var(--fond);color:var(--texte);cursor:pointer;z-index:15}
+
+/* ===== ANIMATIONS SIMPLES =====
+   1) Le texte sous le nom s'écrit tout seul (voir js/main.js)
+   2) Le petit trait clignote comme un curseur
+   3) Les blocs apparaissent doucement quand on fait défiler
+*/
+
+/* Curseur qui clignote */
+.caret{display:inline-block;width:8px;height:1em;background:var(--accent);margin-left:3px;vertical-align:-.12em;animation:clignote 1s steps(1) infinite}
+@keyframes clignote{50%{opacity:0}}
+
+/* Le hero arrive en douceur au chargement de la page */
+@keyframes arrive{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero>*{animation:arrive .6s ease both}
+.hero>*:nth-child(2){animation-delay:.08s}
+.hero>*:nth-child(3){animation-delay:.16s}
+.hero>*:nth-child(4){animation-delay:.24s}
+.hero>*:nth-child(5){animation-delay:.32s}
+.hero>*:nth-child(6){animation-delay:.4s}
+.hero>*:nth-child(7){animation-delay:.48s}
+
+/* Apparition au défilement.
+   Sans JavaScript, tout reste visible : c'est le JS qui ajoute
+   la classe "js-anim" sur <html> avant de cacher puis révéler. */
+.js-anim .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.js-anim .reveal.visible{opacity:1;transform:none}
+
+/* Petit soulèvement au survol des cartes et des boutons */
+.carte,.stat,.projet,.btn{transition:transform .25s ease,border-color .25s ease}
+.carte:hover,.stat:hover,.projet:hover{transform:translateY(-4px);border-color:var(--accent)}
+.btn:hover{transform:translateY(-2px)}
+
+/* Si l'utilisateur préfère moins d'animations, on coupe tout */
+@media (prefers-reduced-motion: reduce){
+  .caret{animation:none}
+  .hero>*{animation:none}
+  .js-anim .reveal{opacity:1;transform:none;transition:none}
+  .carte,.stat,.projet,.btn{transition:none}
+  .carte:hover,.stat:hover,.projet:hover,.btn:hover{transform:none}
+}

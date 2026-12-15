@@ -1,7 +1,7 @@
 /* ===== CSS SIMPLE ET ÉPURÉ =====
    Idée : peu de règles, des couleurs faciles à retenir
    #fff = blanc, #111 = noir doux, #f5f5f5 = gris très clair,
-   #ddd = bordure, #666 = texte secondaire, #0f766e = vert accent
+   #ddd = bordure, #666 = texte secondaire, #7c3aed = violet accent
 */
 :root{
   --fond:#fff;
@@ -9,13 +9,13 @@
   --texte:#111;
   --gris:#666;
   --bord:#ddd;
-  --accent:#0f766e;
-  --accent-fond:#e6f4f1;
+  --accent:#7c3aed;
+  --accent-fond:#f1eafd;
   --code-fond:#111;
   --code-texte:#fff;
 }
 @media (prefers-color-scheme: dark){
-  :root{--fond:#111;--fond2:#1a1a1a;--texte:#fff;--gris:#aaa;--bord:#333;--accent:#2dd4a7;--accent-fond:#14332c;--code-fond:#000;--code-texte:#eee}
+  :root{--fond:#111;--fond2:#1a1a1a;--texte:#fff;--gris:#aaa;--bord:#333;--accent:#a78bfa;--accent-fond:#2a1f45;--code-fond:#000;--code-texte:#eee}
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--fond);color:var(--texte);line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
@@ -79,7 +79,7 @@ nav a.actif{background:var(--accent);color:#fff}
 /* Compétences */
 .barre{background:var(--fond2);border:1px solid var(--bord);height:10px;border-radius:10px;overflow:hidden;margin:10px 0}
 .barre i{display:block;height:100%;width:0;background:var(--accent);position:relative;overflow:hidden}
-/* La ligne verte bouge : un reflet blanc traverse la barre en boucle */
+/* La ligne violette bouge : un reflet blanc traverse la barre en boucle */
 .barre i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);transform:translateX(-100%);animation:brille 1.6s linear infinite}
 @keyframes brille{to{transform:translateX(100%)}}
 .skill h3{display:flex;justify-content:space-between}
@@ -142,11 +142,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .nom .lettre{display:inline-block;animation:vague 2.8s ease-in-out infinite;animation-delay:var(--d,0s)}
 @keyframes vague{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 
-/* "Elarchi" en degrade vert-bleu qui bouge tout seul */
-.nom em .lettre{background:linear-gradient(90deg,#0f766e,#38bdf8,#2dd4a7);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:vague 2.8s ease-in-out infinite,degrade 3s linear infinite;animation-delay:var(--d,0s),0s}
+/* "Elarchi" en degrade violet qui bouge tout seul */
+.nom em .lettre{background:linear-gradient(90deg,#7c3aed,#c084fc,#818cf8);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:vague 2.8s ease-in-out infinite,degrade 3s linear infinite;animation-delay:var(--d,0s),0s}
 @keyframes degrade{to{background-position:200% 0}}
 
-/* Le petit point vert du badge pulse */
+/* Le petit point violet du badge pulse */
 .badge i{animation:pulse 1.6s ease-out infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(45,212,167,.45)}100%{box-shadow:0 0 0 8px rgba(45,212,167,0)}}
 

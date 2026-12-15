@@ -138,11 +138,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 @keyframes clignote{50%{opacity:0}}
 
 /* Animation du nom : simple et douce, les lettres montent une par une */
-.nom .lettre{display:inline-block;animation:entreeNom .8s cubic-bezier(.22,.61,.36,1) both;animation-delay:var(--d,0s)}
+.nom .lettre{display:inline-block;animation:entreeNom .55s cubic-bezier(.22,.61,.36,1) both;animation-delay:var(--d,0s)}
 @keyframes entreeNom{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
-/* "Elarchi" en degrade violet qui bouge tout seul */
-.nom em .lettre{background:linear-gradient(90deg,#7c3aed,#c084fc,#818cf8);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:entreeNom .8s cubic-bezier(.22,.61,.36,1) both,degrade 4s linear infinite;animation-delay:var(--d,0s),0s}
+/* Tout le nom en degrade violet qui bouge */
+.nom .lettre{background:linear-gradient(90deg,#7c3aed,#c084fc,#818cf8);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:entreeNom .55s cubic-bezier(.22,.61,.36,1) both,degrade 2.8s linear infinite;animation-delay:var(--d,0s),0s}
 @keyframes degrade{to{background-position:200% 0}}
 
 /* Le petit point violet du badge pulse */

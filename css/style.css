@@ -190,3 +190,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .btn.github:hover{background:#000}
 .btn.linkedin{background:#0a66c2;border-color:#0a66c2}
 .btn.linkedin:hover{background:#004182}
+
+/* Memoji hoodie + touches fun */
+.memoji-hero{position:relative;max-width:520px;margin:28px auto 0;animation:flotte 3.5s ease-in-out infinite}
+.memoji-hero img{width:100%;border-radius:28px;box-shadow:0 24px 60px rgba(124,58,237,.35);transition:transform .35s}
+.memoji-hero:hover img{transform:rotate(-1.5deg) scale(1.02)}
+.memoji-hero .bulle{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(20,10,40,.82);color:#fff;padding:8px 16px;border-radius:999px;font-weight:700;white-space:nowrap;backdrop-filter:blur(6px)}
+@keyframes flotte{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.stat,.tag{transition:transform .25s,box-shadow .25s}
+.stat:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(124,58,237,.22)}
+.tag:hover{transform:translateY(-3px) rotate(-2deg)}
+.btn{transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(124,58,237,.30)}

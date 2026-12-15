@@ -137,16 +137,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .caret{display:inline-block;width:8px;height:1em;background:var(--accent);margin-left:3px;vertical-align:-.12em;animation:clignote 1s steps(1) infinite}
 @keyframes clignote{50%{opacity:0}}
 
-/* Animation du nom : les lettres arrivent en flip 3D une par une,
-   puis flottent doucement en vague. Le JS donne a chacune un retard --d. */
-.nom{perspective:600px}
-.nom .lettre{display:inline-block;transform-origin:bottom;animation:entreeNom .7s cubic-bezier(.2,.9,.3,1.4) both,vague 2.8s ease-in-out infinite;animation-delay:var(--d,0s),calc(var(--d,0s) + .9s)}
-@keyframes entreeNom{from{opacity:0;transform:translateY(28px) rotateX(90deg);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
-@keyframes vague{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-.nom .lettre:hover{color:var(--accent)}
+/* Animation du nom : simple et douce, les lettres montent une par une */
+.nom .lettre{display:inline-block;animation:entreeNom .8s cubic-bezier(.22,.61,.36,1) both;animation-delay:var(--d,0s)}
+@keyframes entreeNom{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
 /* "Elarchi" en degrade violet qui bouge tout seul */
-.nom em .lettre{background:linear-gradient(90deg,#7c3aed,#c084fc,#818cf8);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:entreeNom .7s cubic-bezier(.2,.9,.3,1.4) both,vague 2.8s ease-in-out infinite,degrade 3s linear infinite;animation-delay:var(--d,0s),calc(var(--d,0s) + .9s),0s}
+.nom em .lettre{background:linear-gradient(90deg,#7c3aed,#c084fc,#818cf8);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:entreeNom .8s cubic-bezier(.22,.61,.36,1) both,degrade 4s linear infinite;animation-delay:var(--d,0s),0s}
 @keyframes degrade{to{background-position:200% 0}}
 
 /* Le petit point violet du badge pulse */

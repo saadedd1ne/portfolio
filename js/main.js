@@ -117,7 +117,7 @@ if (topBtn) topBtn.addEventListener('click', function () { window.scrollTo({ top
         var s = document.createElement('span');
         s.className = 'lettre';
         s.textContent = caractere === ' ' ? '\u00a0' : caractere;
-        s.style.setProperty('--d', (i * 0.07) + 's');
+        s.style.setProperty('--d', (i * 0.05) + 's');
         ligne.appendChild(s);
       });
     });

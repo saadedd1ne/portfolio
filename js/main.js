@@ -9,14 +9,30 @@ if (burger) {
   });
 }
 
-// Barres de competences (page Competences)
-document.querySelectorAll('.skill').forEach(function (s) {
-  s.querySelectorAll('.barre i').forEach(function (b) { b.style.width = b.getAttribute('data-w') + '%'; });
-  s.querySelectorAll('output[data-val]').forEach(function (o) {
-    var cible = +o.getAttribute('data-val'), v = 0;
-    var t = setInterval(function () { v += 2; if (v >= cible) { v = cible; clearInterval(t); } o.textContent = v + '%'; }, 24);
+// Barres de competences : le pourcentage monte quand la carte devient visible
+function animerSkill(s) {
+  var barre = s.querySelector('.barre i');
+  var sortie = s.querySelector('output[data-val]');
+  if (!barre || !sortie) return;
+  var cible = +sortie.getAttribute('data-val');
+  var debut = null, duree = 1400;
+  function etape(temps) {
+    if (!debut) debut = temps;
+    var avancement = Math.min((temps - debut) / duree, 1);
+    var doux = 1 - Math.pow(1 - avancement, 3); // ralentit a la fin
+    var valeur = Math.round(cible * doux);
+    sortie.textContent = valeur + '%';
+    barre.style.width = valeur + '%';
+    if (avancement < 1) requestAnimationFrame(etape);
+  }
+  requestAnimationFrame(etape);
+}
+var observateurSkills = new IntersectionObserver(function (entrees) {
+  entrees.forEach(function (e) {
+    if (e.isIntersecting) { animerSkill(e.target); observateurSkills.unobserve(e.target); }
   });
-});
+}, { threshold: 0.4 });
+document.querySelectorAll('.skill').forEach(function (s) { observateurSkills.observe(s); });
 
 // Calculateur TTC (page Projets) : TTC = HT x 1,20
 (function () {
